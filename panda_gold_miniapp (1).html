@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101512">
+<title>PANDA GOLD</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0d120f;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--green:#c7f5d2;--green2:#8dd9a5;--muted:#9aa79e;--white:#f4f8f5;--shadow:0 12px 35px #0008}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1d3b2a 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#253b2d 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:105px}
+button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}
+.app{max-width:560px;margin:auto;padding:18px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 22px}
+.brand{font-size:21px;font-weight:900;letter-spacing:1.5px}.brand span{color:var(--green)}
+.balance{border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(20px);border-radius:18px;padding:9px 13px;color:var(--green);font-weight:800}
+.hero{padding:22px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(199,245,210,.17),rgba(255,255,255,.035));box-shadow:var(--shadow);backdrop-filter:blur(22px);margin-bottom:18px}
+.eyebrow{font-size:11px;color:var(--green2);font-weight:800;letter-spacing:1.6px}.hero h1{font-size:29px;line-height:1.05;margin:9px 0}.hero p{color:#c0cbc3;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.glass,.tile,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));backdrop-filter:blur(20px);box-shadow:0 8px 24px #0003;border-radius:22px}
+.tile{padding:17px;min-height:112px;text-align:left}.tile .ico{font-size:24px}.tile b{display:block;margin-top:12px;font-size:15px}.tile small{color:var(--muted)}
+.panel{padding:17px;margin:12px 0}.section-title{font-size:20px;font-weight:850;margin:18px 2px 12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.green{color:var(--green)}
+.btn{border:1px solid rgba(220,255,229,.2);background:linear-gradient(135deg,rgba(199,245,210,.23),rgba(255,255,255,.07));border-radius:16px;padding:12px 15px;font-weight:750;backdrop-filter:blur(20px)}
+.btn.primary{background:linear-gradient(135deg,#c7f5d2,#83d69d);color:#102017;border:0}
+.btn.full{width:100%;margin-top:10px}.btn:active,.tile:active{transform:scale(.985)}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#ffffff0b;color:var(--white);outline:none;margin:6px 0 12px}
+input::placeholder,textarea::placeholder{color:#829087}select option{background:#17221a}
+label{display:block;color:#b8c5bc;font-size:12px;font-weight:700;margin-top:9px}
+.page{display:none}.page.active{display:block}
+.bottom{position:fixed;z-index:10;bottom:12px;left:50%;transform:translateX(-50%);width:min(530px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border:1px solid #ffffff25;border-radius:25px;background:rgba(190,220,199,.12);backdrop-filter:blur(28px) saturate(160%);box-shadow:0 12px 35px #0009}
+.nav{border:0;background:transparent;border-radius:18px;padding:8px 2px;color:#aab8ae;font-size:10px;font-weight:750}.nav span{display:block;font-size:20px;margin-bottom:3px}.nav.active{background:linear-gradient(145deg,#d9f9e2,#9ddcaf);color:#142219;box-shadow:inset 0 1px #fff9}
+.pills{display:flex;gap:7px;overflow:auto;margin:8px 0 13px}.pill{white-space:nowrap;border:1px solid var(--line);background:#ffffff09;border-radius:30px;padding:9px 13px;color:#b8c5bc}.pill.active{background:#c7f5d2;color:#132119;border-color:transparent;font-weight:800}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#294433;border:2px solid #c7f5d288}
+.stat{padding:14px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff10}.stat strong{font-size:22px;display:block}.stat small{color:var(--muted)}
+.mines{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.cell{aspect-ratio:1;border:1px solid #ffffff16;border-radius:13px;background:linear-gradient(145deg,#39413b,#222923);box-shadow:inset 0 1px #ffffff12}.cell.open{background:#bcebc9;color:#102017;font-size:22px}
+.wheel{width:230px;height:230px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(#c7f5d2 0 42%,#343d36 42% 100%);border:12px solid #ffffff0a}.wheel div{width:155px;height:155px;border-radius:50%;display:grid;place-items:center;background:#121a15;text-align:center;font-size:28px;font-weight:900}
+.notice{font-size:12px;color:#9eaca2;line-height:1.5}.hide{display:none!important}.list-item{padding:12px 0;border-bottom:1px solid #ffffff12}.list-item:last-child{border:0}
+.file{font-size:12px;color:var(--green2)}.tag{font-size:10px;border-radius:20px;padding:5px 8px;background:#c7f5d21c;color:var(--green)}
+@media(min-width:560px){.app{padding-top:26px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">PANDA <span>GOLD</span></div><div class="balance">✦ <span id="balance">125.00</span> G</div></header>
+
+<section id="home" class="page active">
+ <div class="hero"><div class="eyebrow">WELCOME TO PANDA GOLD</div><h1>Твоя территория<br>возможностей</h1><p>Играй в мини-игры, приглашай друзей и следи за своим прогрессом.</p></div>
+ <div class="section-title">Быстрый доступ</div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('games')"><span class="ico">🎮</span><b>Мини-игры</b><small>Мины и испытание</small></button>
+  <button class="tile" onclick="showPage('top')"><span class="ico">🏆</span><b>Рейтинг</b><small>Три таблицы лидеров</small></button>
+  <button class="tile" onclick="showPage('profile')"><span class="ico">👤</span><b>Профиль</b><small>Аккаунт и баланс</small></button>
+  <button class="tile" onclick="showPage('ref')"><span class="ico">🤝</span><b>Пригласить</b><small>Твоя реферальная ссылка</small></button>
+ </div>
+ <div class="section-title">Новости проекта</div><div class="panel"><div class="row"><b>🐼 PANDA GOLD</b><span class="tag">ONLINE</span></div><p class="muted">Добро пожаловать! Здесь будут отображаться новости и объявления проекта.</p></div>
+</section>
+
+<section id="top" class="page">
+ <div class="section-title">🏆 Таблица лидеров</div>
+ <div class="pills"><button class="pill active" onclick="leader('balance',this)">По балансу</button><button class="pill" onclick="leader('refs',this)">По рефералам</button><button class="pill" onclick="leader('points',this)">По очкам</button></div>
+ <div class="panel" id="leaders"></div>
+</section>
+
+<section id="games" class="page">
+ <div class="section-title">🎮 Мини-игры</div>
+ <div class="grid">
+  <button class="tile" onclick="showGame('mines')"><span class="ico">💎</span><b>Мины</b><small>Открой безопасные клетки</small></button>
+  <button class="tile" onclick="showGame('upgrade')"><span class="ico">✨</span><b>Испытание</b><small>Проверь свою реакцию</small></button>
+ </div>
+ <div id="minesGame" class="panel hide">
+  <div class="row"><b>💎 Мины</b><span class="tag">Без ставок</span></div><p class="notice">Открой все безопасные клетки. Игра тренировочная: без ставок и денежных выигрышей.</p>
+  <div class="mines" id="mineGrid"></div><button class="btn full" onclick="newMines()">Новая игра</button><p id="mineMsg" class="muted"></p>
+ </div>
+ <div id="upgradeGame" class="panel hide">
+  <div class="row"><b>✨ Испытание</b><span class="tag">Тренировка</span></div>
+  <div class="wheel"><div><span id="reaction">Готов?</span></div></div>
+  <p class="notice">Нажми кнопку, когда круг станет зелёным. Здесь нет ставок и вывода выигрышей.</p>
+  <button class="btn primary full" id="reactionBtn" onclick="reactionTest()">Начать испытание</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-title">👤 Профиль</div>
+ <div class="panel"><div class="row"><div class="row" style="justify-content:flex-start"><img id="avatar" class="avatar" alt="Аватар"><div><b id="username">Игрок PANDA</b><div class="muted" id="userhandle">@telegram_user</div></div></div><span class="tag">USER</span></div>
+ <div class="grid" style="margin-top:16px"><div class="stat"><small>ID аккаунта</small><strong id="userId" style="font-size:16px">—</strong><button class="btn" style="margin-top:8px" onclick="copyId()">Скопировать</button></div><div class="stat"><small>Баланс</small><strong><span id="profileBalance">125.00</span> G</strong></div></div></div>
+ <div class="section-title">Баланс и поддержка</div>
+ <div class="panel"><b>Пополнение — заявка</b><p class="notice">Оставь обращение и прикрепи подтверждающее изображение. Отправка и проверка выполняются ботом после подключения backend.</p>
+  <label>Сумма</label><input id="depositAmount" type="number" min="1" placeholder="Например, 100">
+  <label>Комментарий</label><textarea id="depositNote" rows="2" placeholder="Дополнительная информация"></textarea>
+  <label>Изображение</label><input id="depositFile" type="file" accept="image/*">
+  <button class="btn primary full" onclick="submitRequest('Пополнение')">Создать заявку</button>
+ </div>
+ <div class="panel"><b>Обращение по балансу</b><p class="notice">Если нужно проверить операцию или баланс, отправь обращение администратору. Реальные выплаты и денежные операции в этом демо-интерфейсе не выполняются.</p>
+  <label>Тема</label><select id="supportType"><option>Проверка баланса</option><option>Проблема с начислением</option><option>Другая проблема</option></select>
+  <label>Описание</label><textarea id="supportNote" rows="2" placeholder="Опиши ситуацию"></textarea>
+  <label>Изображение (если нужно)</label><input id="supportFile" type="file" accept="image/*">
+  <button class="btn full" onclick="submitRequest('Обращение')">Отправить обращение</button>
+ </div>
+</section>
+
+<section id="ref" class="page">
+ <div class="section-title">🤝 Реферальная программа</div><div class="hero"><div class="eyebrow">INVITE FRIENDS</div><h1>Расти вместе<br>с PANDA</h1><p>Приглашай друзей по своей ссылке и следи за статистикой приглашений.</p></div>
+ <div class="panel"><small class="muted">Твоя ссылка</small><div class="row" style="margin-top:8px"><b id="refLink" style="overflow-wrap:anywhere">Загрузка…</b><button class="btn" onclick="copyRef()">Копировать</button></div></div>
+ <div class="grid"><div class="stat"><small>Приглашено</small><strong id="refCount">0</strong></div><div class="stat"><small>Начислено</small><strong>0 G</strong></div></div>
+</section>
+
+<section id="admin" class="page">
+ <div class="section-title">🛠 Админ-панель</div><div class="panel"><div class="row"><b>Управление PANDA GOLD</b><span class="tag">ADMIN</span></div><p class="notice">Демо-панель. Для настоящего управления проверяй Telegram ID на сервере: скрытие раздела в HTML не является защитой.</p>
+ <div class="grid"><div class="stat"><small>Пользователи</small><strong id="adminUsers">—</strong></div><div class="stat"><small>Заявки</small><strong id="adminRequests">0</strong></div></div>
+ <label>Пользователь Telegram ID</label><input id="targetId" type="number" placeholder="ID пользователя">
+ <label>Изменение баланса (только серверная операция)</label><input id="balanceDelta" type="number" placeholder="Например, 10">
+ <button class="btn full" onclick="adminAction('balance')">Изменить баланс</button>
+ <label>Объявление</label><textarea id="broadcastText" rows="3" placeholder="Текст новости"></textarea><button class="btn full" onclick="adminAction('broadcast')">Подготовить рассылку</button>
+ <label>Ссылка на канал</label><input id="channelUrl" placeholder="https://t.me/channel"><button class="btn full" onclick="adminAction('channel')">Добавить канал</button>
+ <div class="section-title">Заявки (демо)</div><div id="requestList" class="muted">Пока заявок нет.</div>
+ </div>
+</section>
+</div>
+
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Меню</button>
+ <button class="nav" data-page="top" onclick="showPage('top')"><span>♛</span>Топ</button>
+ <button class="nav" data-page="games" onclick="showPage('games')"><span>✧</span>Игры</button>
+ <button class="nav" data-page="ref" onclick="showPage('ref')"><span>♧</span>Друзья</button>
+ <button class="nav" data-page="profile" onclick="showPage('profile')"><span>◉</span>Профиль</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
+const ADMIN_ID=8002231512;
+const demoUsers=[{name:"Panda",balance:125,refs:12,points:840},{name:"Bear",balance:98,refs:21,points:720},{name:"Fox",balance:75,refs:8,points:610},{name:"Tiger",balance:52,refs:5,points:430}];
+let requests=[];
+let user={id:0,name:"Игрок PANDA",username:"@telegram_user",photo:"",balance:125,refs:0};
+if(tg?.initDataUnsafe?.user){const u=tg.initDataUnsafe.user;user.id=u.id;user.name=[u.first_name,u.last_name].filter(Boolean).join(" ");user.username=u.username?"@"+u.username:"";user.photo=u.photo_url||""}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='admin'&&user.id!==ADMIN_ID){alert('Доступ запрещён');showPage('home')}}
+function leader(type,el){document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');let sorted=[...demoUsers].sort((a,b)=>b[type]-a[type]);document.getElementById('leaders').innerHTML=sorted.map((u,i)=>`<div class="list-item row"><div><b>${['🥇','🥈','🥉','4.'][i]} ${u.name}</b><div class="muted">Участник PANDA GOLD</div></div><b class="green">${u[type]} ${type==='balance'?'G':type==='refs'?'друзей':'очков'}</b></div>`).join('')}
+leader('balance',document.querySelector('.pill'));
+function showGame(g){document.getElementById('minesGame').classList.toggle('hide',g!=='mines');document.getElementById('upgradeGame').classList.toggle('hide',g!=='upgrade');if(g==='mines')newMines()}
+function newMines(){const grid=document.getElementById('mineGrid');grid.innerHTML='';let safe=new Set();while(safe.size<18)safe.add(Math.floor(Math.random()*25));let opened=0;for(let i=0;i<25;i++){let b=document.createElement('button');b.className='cell';b.onclick=()=>{if(b.classList.contains('open'))return;b.classList.add('open');if(safe.has(i)){b.textContent='✦';opened++;document.getElementById('mineMsg').textContent=`Открыто безопасных клеток: ${opened}/18`;if(opened===18)document.getElementById('mineMsg').textContent='Отлично! Все безопасные клетки открыты.'}else{b.textContent='×';document.getElementById('mineMsg').textContent='Мина найдена. Начни новую тренировку.';grid.querySelectorAll('button').forEach(x=>x.disabled=true)}};grid.appendChild(b)}document.getElementById('mineMsg').textContent='Найди 18 безопасных клеток.'}
+let reactionTimer=null,readyAt=0;function reactionTest(){const btn=document.getElementById('reactionBtn'),out=document.getElementById('reaction');if(btn.dataset.waiting==='1'){clearTimeout(reactionTimer);btn.dataset.waiting='0';if(!readyAt){out.textContent='Слишком рано';btn.textContent='Повторить';return}out.textContent=(Date.now()-readyAt)+' ms';btn.textContent='Повторить';readyAt=0;return}btn.dataset.waiting='1';btn.textContent='Жди зелёный…';out.textContent='…';readyAt=0;reactionTimer=setTimeout(()=>{readyAt=Date.now();out.textContent='ЖМИ!';btn.textContent='НАЖМИ СЕЙЧАС';},1200+Math.random()*2400)}
+function copyId(){navigator.clipboard?.writeText(String(user.id)).then(()=>alert('ID скопирован')).catch(()=>alert('ID: '+user.id))}
+function copyRef(){navigator.clipboard?.writeText(document.getElementById('refLink').textContent).then(()=>alert('Ссылка скопирована')).catch(()=>{})}
+function submitRequest(type){const isDep=type==='Пополнение';const amount=isDep?document.getElementById('depositAmount').value:'';const note=isDep?document.getElementById('depositNote').value:document.getElementById('supportNote').value;const file=(isDep?document.getElementById('depositFile'):document.getElementById('supportFile')).files[0];if(isDep&&(!amount||Number(amount)<=0)){alert('Укажи сумму');return}requests.unshift({type,amount,note,file:file?.name||'нет файла',user:user.id||'demo'});document.getElementById('adminRequests').textContent=requests.length;renderRequests();alert('Заявка сохранена только в демо-интерфейсе. Для отправки в Telegram нужен backend.')}
+function renderRequests(){document.getElementById('requestList').innerHTML=requests.length?requests.map(r=>`<div class="list-item"><b>${r.type}</b><div class="muted">ID: ${r.user} · ${r.amount?r.amount+' G · ':''}${r.file}</div><div>${r.note||'Без комментария'}</div></div>`).join(''):'Пока заявок нет.'}
+function adminAction(kind){if(user.id!==ADMIN_ID){alert('Доступ запрещён');return}if(kind==='balance')alert('Изменение баланса должно выполняться на сервере после проверки прав администратора.');if(kind==='broadcast')alert('Рассылка требует подключения Telegram Bot API на backend.');if(kind==='channel')alert('Сохранение каналов требует backend и базы данных.')}
+document.getElementById('username').textContent=user.name;document.getElementById('userhandle').textContent=user.username||'Профиль Telegram';document.getElementById('userId').textContent=user.id||'Открой через Telegram';document.getElementById('avatar').src=user.photo||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#294433"/><text x="50" y="67" font-size="54" text-anchor="middle">🐼</text></svg>');document.getElementById('refLink').textContent=user.id?`https://t.me/ВАШ_БОТ?start=${user.id}`:'Открой Mini App через Telegram';document.getElementById('adminUsers').textContent='—';document.getElementById('refCount').textContent=user.refs;document.getElementById('balance').textContent=user.balance.toFixed(2);document.getElementById('profileBalance').textContent=user.balance.toFixed(2);
+if(user.id===ADMIN_ID){const b=document.createElement('button');b.className='btn';b.textContent='🛠 Админ-панель';b.style.width='100%';b.style.marginTop='12px';b.onclick=()=>showPage('admin');document.querySelector('#home .hero').after(b)}
+</script>
+</body></html>
